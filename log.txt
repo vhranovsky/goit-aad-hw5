@@ -1,0 +1,73 @@
+PS D:\Education\GoIT\AI_ML\Autonomous Agent Design\goit-aad-hw5> (Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned) ; (& "d:\Education\GoIT\AI_ML\Autonomous Agent Design\goit-aad-hw5\.venv\Scripts\Activate.ps1")
+(.venv) PS D:\Education\GoIT\AI_ML\Autonomous Agent Design\goit-aad-hw5>  & 'd:\Education\GoIT\AI_ML\Autonomous Agent Design\goit-aad-hw5\.venv\Scripts\python.exe' 'c:\Users\viktorRDP\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\launcher' '54660' '--' 'D:\Education\GoIT\AI_ML\Autonomous Agent Design\goit-aad-hw5\agent_system.py' 
+2026-12-15 10:11:19,828 INFO HTTP Request: POST https://openrouter.ai/api/v1/embeddings "HTTP/1.1 200 OK"
+
+================ Візуалізація: PLAN-AND-EXECUTE ================
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+        __start__([<p>__start__</p>]):::first
+        planner(planner)
+        executor(executor)
+        replanner(replanner)
+        __end__([<p>__end__</p>]):::last
+        __start__ --> planner;
+        executor --> replanner;
+        planner --> executor;
+        replanner -. &nbsp;finish&nbsp; .-> __end__;
+        replanner -. &nbsp;execute&nbsp; .-> executor;
+        classDef default fill:#f2f0ff,line-height:1.2
+        classDef first fill-opacity:0
+        classDef last fill:#bfb6fc
+
+
+================ Порівняння: REACT VS PLAN-AND-EXECUTE ================
+2026-12-15 10:11:21,857 INFO HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 10:11:22,279 INFO HTTP Request: POST https://openrouter.ai/api/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-15 10:11:25,284 INFO HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+[ReAct] Час: 5.34с | Кроків: 2
+1. **Найпроблемніший рівень**: Рівень 5 має найнижчий win-rate (41.5%) та високий churn-rate (19.4%), що вказує на необхідність ребалансу.
+
+2. **Правило ребалансу**: Якщо на ранніх рівнях (1-15) win-rate падає нижче 50%, а churn-rate перевищує 12%, рівень потребує негайного ребалансу.
+
+3. **ROAS**: 
+   - ROAS D7: 52.8%
+   - Прогнозований LTV: 2.38
+...
+2026-12-15 10:11:28,342 INFO HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 10:11:28,351 INFO Planner створив 3 кроків: ['Проаналізувати воронку рівнів гри marble_out для рівнів 1-6, щоб визначити найпроблемніший рівень.', 'Перевірити у базі знань правило ребалансу для знайденого найпроблемнішого рівня.', 'Розрахувати ROAS, використовуючи дані CPI=$1.80 та ARPU D7=$0.95.']
+2026-12-15 10:11:29,554 INFO HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 10:11:30,843 INFO HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 10:11:31,817 INFO HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 10:11:32,891 INFO HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 10:11:33,337 INFO HTTP Request: POST https://openrouter.ai/api/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-15 10:11:35,245 INFO HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 10:11:36,289 INFO HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 10:11:37,462 INFO HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 10:11:39,134 INFO HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 10:11:41,172 INFO HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+
+[Plan-and-Execute] Час: 15.88с | Кроків плану: 3
+Аудит гри "marble_out" показав, що найпроблемнішим рівнем є рівень 5 з win-rate 41.5% та churn-rate 19.4%. Згідно з правилом ребалансу, рівень потребує негайного ребалансу. Розрахунок ROAS показав, що гра має потенціал для масштабування з прогнозованим ROAS 132.2%....
+2026-12-15 10:11:41,176 INFO Траєкторію збережено у trajectory.json (8 записів)
+
+================ Демонстрація: CHECKPOINTER(SqliteSaver) ================
+2026-12-15 10:11:42,375 INFO HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Запит 1: Запам'ятав, що ми аналізуємо гру "marble_out". Як можу допомогти?
+get_state(): збережено повідомлень = 2
+2026-12-15 10:11:43,758 INFO HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 10:11:45,055 INFO HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Запит 2 (після відновлення): Ми аналізуємо гру "marble_out". D1 retention на iOS у США становить 46.0%, з 9800 установок. Чи потрібна додаткова інформація?
+
+================ Демонстрація: HITL(APPROVE & REJECT) ================
+2026-12-15 10:11:46,345 INFO HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+[APPROVE] Пауза перед вузлом: ('risky_tools',)
+2026-12-15 10:11:47,584 INFO HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+[APPROVE] Відповідь: Денний бюджет кампанії UA_US_IOS_01 успішно збільшено до $1500 через високий ROAS.
+2026-12-15 10:11:48,913 INFO HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 10:11:50,422 INFO HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+[REJECT] Відповідь: Збільшення бюджету до $1500 перевищує ліміт на 30%. Можливо, варто розглянути підвищення бюджету до максимально дозволеного значення, яке не перевищує цей ліміт. Чи бажаєте ви спробувати іншу суму?
+(.venv) PS D:\Education\GoIT\AI_ML\Autonomous Agent Design\goit-aad-hw5> 

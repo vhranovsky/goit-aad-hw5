@@ -1,0 +1,87 @@
+{
+  "total_steps": 8,
+  "trajectory": [
+    {
+      "timestamp": "2026-12-15T08:11:21.902174+00:00",
+      "step": 1,
+      "node": "agent",
+      "tool_calls": [
+        "analyze_level_funnel",
+        "knowledge_search",
+        "calculate_unit_economics"
+      ],
+      "input": "Проведи аудит гри marble_out: знайди найпроблемніший рівень (1-6), перевір у базі знань правило ребалансу для таких рівнів і порахуй ROAS при CPI=$1.80, ARPU D7=$0.95.",
+      "output": "tool_calls=['analyze_level_funnel', 'knowledge_search', 'calculate_unit_economics']",
+      "duration_sec": 1.934
+    },
+    {
+      "timestamp": "2026-12-15T08:11:25.290377+00:00",
+      "step": 2,
+      "node": "agent",
+      "tool_calls": [],
+      "input": "{\"status\": \"ok\", \"data\": {\"cpi\": 1.8, \"arpu_d7\": 0.95, \"roas_d7_pct\": 52.8, \"projected_ltv\": 2.38, \"projected_roas_pct\": 132.2, \"verdict\": \"SCALE\"}}",
+      "output": "1. **Найпроблемніший рівень**: Рівень 5 має найнижчий win-rate (41.5%) та високий churn-rate (19.4%), що вказує на необхідність ребалансу.\n\n2. **Правило ребалансу**: Якщо на ранніх рівнях (1-15) win-rate падає нижче 50%, а churn-rate перевищує 12%, рівень потребує негайного ребалансу.\n\n3. **ROAS**: \n   - ROAS D7: 52.8%\n   - Прогнозований LTV: 2.38\n   - Verdict: SCALE (можна масштабувати кампанії).\n\nЦі дані свідчать про те, що рівень 5 потребує термінового втручання для покращення гравців.",
+      "duration_sec": 2.994
+    },
+    {
+      "timestamp": "2026-12-15T08:11:29.559676+00:00",
+      "step": 1,
+      "node": "agent",
+      "tool_calls": [
+        "analyze_level_funnel"
+      ],
+      "input": "Виконай крок 1/3: Проаналізувати воронку рівнів гри marble_out для рівнів 1-6, щоб визначити найпроблемніший рівень.\nПопередні результати:\n",
+      "output": "tool_calls=['analyze_level_funnel']",
+      "duration_sec": 1.207
+    },
+    {
+      "timestamp": "2026-12-15T08:11:30.849483+00:00",
+      "step": 2,
+      "node": "agent",
+      "tool_calls": [],
+      "input": "{\"status\": \"ok\", \"data\": {\"game_id\": \"marble_out\", \"levels\": {\"1\": {\"win_rate\": 96.0, \"churn_rate\": 2.1}, \"2\": {\"win_rate\": 92.5, \"churn_rate\": 3.0}, \"3\": {\"win_rate\": 88.0, \"churn_rate\": 4.2}, \"4\": {\"win_rate\": 81.0, \"churn_rate\": 5.8}, \"5\": {\"win_rate\": 41.5, \"churn_rate\": 19.4}, \"6\": {\"win_rate\": 74.0, \"churn_rate\": 6.1}}, \"worst_level\": 5}}",
+      "output": "Аналіз воронки рівнів гри \"marble_out\" для рівнів 1-6 показав, що найпроблемнішим рівнем є рівень 5, з win-rate 41.5% та churn-rate 19.4%.",
+      "duration_sec": 1.288
+    },
+    {
+      "timestamp": "2026-12-15T08:11:32.902492+00:00",
+      "step": 1,
+      "node": "agent",
+      "tool_calls": [
+        "knowledge_search"
+      ],
+      "input": "Виконай крок 2/3: Перевірити у базі знань правило ребалансу для знайденого найпроблемнішого рівня.\nПопередні результати:\n- Крок 1: Аналіз воронки рівнів гри \"marble_out\" для рівнів 1-6 показав, що найпроблемнішим рівнем є рівень 5, з win-rate 41.5% та churn-rate 19.4%.",
+      "output": "tool_calls=['knowledge_search']",
+      "duration_sec": 1.085
+    },
+    {
+      "timestamp": "2026-12-15T08:11:35.250038+00:00",
+      "step": 2,
+      "node": "agent",
+      "tool_calls": [],
+      "input": "{\"status\": \"ok\", \"data\": [{\"content\": \"Правило bottleneck-рівнів: якщо на ранніх рівнях (1-15) win-rate падає нижче 50%, а churn-rate перевищує 12%, рівень потребує негайного ребалансу.\", \"topic\": \"rebalance\"}, {\"content\": \"Динамічна складність (DDA): після 3 поспіль поразок на одному рівні активація режиму допомоги знижує відтік гравців на 15-20%.\", \"topic\": \"difficulty\"}, {\"content\": \"Бенчмарки Retention для казуальних puzzle-ігор (Tier-1, US): хороший D1 = 40-45%, D7 = 14-18%. Якщо D1 < 35%, ",
+      "output": "Згідно з базою знань, для рівня 5 гри \"marble_out\" діє наступне правило ребалансу:\n\n- **Правило bottleneck-рівнів**: якщо на ранніх рівнях (1-15) win-rate падає нижче 50%, а churn-rate перевищує 12%, рівень потребує негайного ребалансу.\n\nУ вашому випадку, рівень 5 має win-rate 41.5% та churn-rate 19.4%, що підтверджує необхідність ребалансу.",
+      "duration_sec": 1.902
+    },
+    {
+      "timestamp": "2026-12-15T08:11:37.471584+00:00",
+      "step": 1,
+      "node": "agent",
+      "tool_calls": [
+        "calculate_unit_economics"
+      ],
+      "input": "Виконай крок 3/3: Розрахувати ROAS, використовуючи дані CPI=$1.80 та ARPU D7=$0.95.\nПопередні результати:\n- Крок 1: Аналіз воронки рівнів гри \"marble_out\" для рівнів 1-6 показав, що найпроблемнішим рівнем є рівень 5, з win-rate 41.5% та churn-rate 19.4%.\n- Крок 2: Згідно з базою знань, для рівня 5 гри \"marble_out\" діє наступне правило ребалансу:\n\n- **Правило bottleneck-рівнів**: якщо на ранніх рівнях (1-15) win-rate падає нижче 50%, а churn-rate перевищує 12%, рівень потребує негайного ребалансу",
+      "output": "tool_calls=['calculate_unit_economics']",
+      "duration_sec": 1.178
+    },
+    {
+      "timestamp": "2026-12-15T08:11:39.140781+00:00",
+      "step": 2,
+      "node": "agent",
+      "tool_calls": [],
+      "input": "{\"status\": \"ok\", \"data\": {\"cpi\": 1.8, \"arpu_d7\": 0.95, \"roas_d7_pct\": 52.8, \"projected_ltv\": 2.38, \"projected_roas_pct\": 132.2, \"verdict\": \"SCALE\"}}",
+      "output": "Розрахунок ROAS для гри \"marble_out\" показав наступні результати:\n\n- **ROAS D7**: 52.8%\n- **Прогнозований LTV**: $2.38\n- **Прогнозований ROAS**: 132.2%\n- **Вердикт**: SCALE\n\nЦі дані свідчать про те, що гра має потенціал для масштабування.",
+      "duration_sec": 1.665
+    }
+  ]
+}

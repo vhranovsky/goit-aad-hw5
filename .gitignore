@@ -3,3 +3,5 @@
 /chroma_db
 /checkpoints.db
 /hitl_checkpoints.db
+/.pytest_cache
+/lesson_practical_task/__pycache__
