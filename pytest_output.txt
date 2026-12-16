@@ -1,0 +1,21 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.0, pytest-9.2.0, pluggy-1.7.0 -- d:\Education\GoIT\AI_ML\Autonomous Agent Design\goit-aad-hw5\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Education\GoIT\AI_ML\Autonomous Agent Design\goit-aad-hw5
+plugins: anyio-4.16.0, langsmith-0.16.12
+collecting ... collected 12 items
+
+test_agent_system.py::TestPydanticSchemas::test_retention_valid PASSED   [  8%]
+test_agent_system.py::TestPydanticSchemas::test_retention_invalid_country PASSED [ 16%]
+test_agent_system.py::TestPydanticSchemas::test_unit_economics_negative_cpi PASSED [ 25%]
+test_agent_system.py::TestPydanticSchemas::test_level_funnel_invalid_range PASSED [ 33%]
+test_agent_system.py::TestPydanticSchemas::test_budget_out_of_bounds PASSED [ 41%]
+test_agent_system.py::TestPydanticSchemas::test_ad_format_invalid PASSED [ 50%]
+test_agent_system.py::TestToolsExecution::test_get_cohort_retention_ok PASSED [ 58%]
+test_agent_system.py::TestToolsExecution::test_calculate_unit_economics_scale PASSED [ 66%]
+test_agent_system.py::TestToolsExecution::test_analyze_level_funnel_bottleneck PASSED [ 75%]
+test_agent_system.py::TestToolsExecution::test_check_ad_monetization_ok PASSED [ 83%]
+test_agent_system.py::TestToolsExecution::test_adjust_ua_budget_ok PASSED [ 91%]
+test_agent_system.py::TestBasicReActCycle::test_react_tool_call_and_finish PASSED [100%]
+
+============================= 12 passed in 3.75s ==============================

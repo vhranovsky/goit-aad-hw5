@@ -3,45 +3,45 @@ import time
 import pytest
 from langchain_core.messages import AIMessage, HumanMessage
 from agent_system import (
-    RetentionInput,
-    UnitEconomicsInput,
-    LevelFunnelInput,
-    AdMonetizationInput,
-    AdjustBudgetInput,
+    V_RetentionInput,
+    V_UnitEconomicsInput,
+    V_LevelFunnelInput,
+    V_AdMonetizationInput,
+    V_AdjustBudgetInput,
     get_cohort_retention,
     calculate_unit_economics,
     analyze_level_funnel,
     check_ad_monetization,
     adjust_ua_budget,
     build_guarded_react_graph,
-    TrajectoryLogger,
+    V_TrajectoryLogger,
 )
 
 
 class TestPydanticSchemas:
     def test_retention_valid(self):
-        inp = RetentionInput(game_id="marble_out", country="us", platform="ios")
+        inp = V_RetentionInput(game_id="marble_out", country="us", platform="ios")
         assert inp.country == "US"
 
     def test_retention_invalid_country(self):
         with pytest.raises(Exception):
-            RetentionInput(game_id="marble_out", country="USA")
+            V_RetentionInput(game_id="marble_out", country="USA")
 
     def test_unit_economics_negative_cpi(self):
         with pytest.raises(Exception):
-            UnitEconomicsInput(cpi=-1.5, arpu_d7=0.5)
+            V_UnitEconomicsInput(cpi=-1.5, arpu_d7=0.5)
 
     def test_level_funnel_invalid_range(self):
         with pytest.raises(Exception):
-            LevelFunnelInput(game_id="marble_out", start_level=10, end_level=2)
+            V_LevelFunnelInput(game_id="marble_out", start_level=10, end_level=2)
 
     def test_budget_out_of_bounds(self):
         with pytest.raises(Exception):
-            AdjustBudgetInput(campaign_id="UA_1", new_daily_budget_usd=999999, reason="scale")
+            V_AdjustBudgetInput(campaign_id="UA_1", new_daily_budget_usd=999999, reason="scale")
 
     def test_ad_format_invalid(self):
         with pytest.raises(Exception):
-            AdMonetizationInput(game_id="marble_out", ad_format="popup")
+            V_AdMonetizationInput(game_id="marble_out", ad_format="popup")
 
 
 class TestToolsExecution:
@@ -90,7 +90,7 @@ class TestBasicReActCycle:
                 return AIMessage(content="ROAS D7 = 50%, вердикт SCALE.")
 
         log_file = tmp_path / "traj.json"
-        graph = build_guarded_react_graph(FakeLLM(), [calculate_unit_economics], TrajectoryLogger(str(log_file)))
+        graph = build_guarded_react_graph(FakeLLM(), [calculate_unit_economics], V_TrajectoryLogger(str(log_file)))
         app = graph.compile()
         res = app.invoke({"messages": [HumanMessage(content="Порахуй ROAS")], "step_count": 0, "start_time": time.time(), "last_tool_calls": []})
 

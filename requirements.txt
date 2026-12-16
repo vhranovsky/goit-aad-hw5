@@ -11,3 +11,4 @@ langchain-chroma>=0.2.4
 numexpr>=2.10
 langchain-community>=0.3.21
 wikipedia>=1.4.0
+pytest>=9.2.0
